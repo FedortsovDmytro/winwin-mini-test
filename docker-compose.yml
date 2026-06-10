@@ -1,0 +1,29 @@
+services:
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+
+  data-api:
+    build: ./data-api
+    ports:
+      - "8081:8081"
+    environment:
+      INTERNAL_TOKEN: internal123
+
+  auth-api:
+    build: ./auth-api
+    ports:
+      - "8080:8080"
+    environment:
+      POSTGRES_URL: jdbc:postgresql://postgres:5432/test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      JWT_SECRET: super-secret-key-for-jwt-signing-123456789
+      INTERNAL_TOKEN: internal123
+    depends_on:
+      - postgres
+      - data-api
