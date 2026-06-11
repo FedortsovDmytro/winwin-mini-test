@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api")
 public class TransformController {
 
-    @Value("${INTERNAL_TOKEN}")
+    @Value("${internal.token}")
     private String internalToken;
 
     @PostMapping("/transform")
@@ -20,6 +20,10 @@ public class TransformController {
             @RequestHeader(value = "X-Internal-Token", required = false) String token,
             @RequestBody TransformRequest request
     ) {
+        System.out.println("Received token: " + token);
+        System.out.println("Expected token: " + internalToken);
+
+
         if (token == null || !token.equals(internalToken)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Forbidden");
         }

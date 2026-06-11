@@ -6,6 +6,8 @@ services:
       POSTGRES_DB: test
       POSTGRES_USER: test
       POSTGRES_PASSWORD: test
+    ports:
+      - "5432:5432"
 
   data-api:
     build: ./data-api
@@ -13,15 +15,19 @@ services:
       - "8081:8081"
     environment:
       INTERNAL_TOKEN: internal123
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/test
+      SPRING_DATASOURCE_USERNAME: test
+      SPRING_DATASOURCE_PASSWORD: test
 
   auth-api:
     build: ./auth-api
     ports:
       - "8080:8080"
     environment:
-      POSTGRES_URL: jdbc:postgresql://postgres:5432/test
-      POSTGRES_USER: test
-      POSTGRES_PASSWORD: test
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/test
+      SPRING_DATASOURCE_USERNAME: test
+      SPRING_DATASOURCE_PASSWORD: test
       JWT_SECRET: super-secret-key-for-jwt-signing-123456789
       INTERNAL_TOKEN: internal123
     depends_on:

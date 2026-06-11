@@ -32,25 +32,32 @@ public class JwtFilter extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
 
+        System.out.println("JWT FILTER HIT");
+
         String header = request.getHeader("Authorization");
+        System.out.println("Authorization: " + header);
 
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring(7);
 
             try {
                 String email = jwtService.extractEmail(token);
+                System.out.println("Email from token: " + email);
 
                 userRepository.findByEmail(email).ifPresent(user -> {
+                    System.out.println("User found: " + user.getEmail());
+
                     var auth = new UsernamePasswordAuthenticationToken(
                             user.getEmail(),
                             null,
                             List.of()
                     );
+
                     SecurityContextHolder.getContext().setAuthentication(auth);
                 });
 
-            } catch (Exception ignored) {
-                // invalid token → no auth
+            } catch (Exception e) {
+                e.printStackTrace();
             }
         }
 
