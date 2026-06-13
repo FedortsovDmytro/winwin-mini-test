@@ -2,7 +2,8 @@ mvn -f auth-api/pom.xml clean package -DskipTests
 mvn -f data-api/pom.xml clean package -DskipTests
 docker compose down -v 
 docker compose up -d --build
-1. Register User
+1. Register User:
+
 curl -X POST http://localhost:8080/api/auth/register \
 -H "Content-Type: application/json" \
 -d "{\"email\":\"test@test.com\",\"password\":\"123456\"}"
@@ -10,7 +11,8 @@ curl -X POST http://localhost:8080/api/auth/register \
 Expected response:
 
 HTTP 201 Created
-2. Login
+2. Login:
+
 curl -X POST http://localhost:8080/api/auth/login \
 -H "Content-Type: application/json" \
 -d "{\"email\":\"test@test.com\",\"password\":\"123456\"}"
